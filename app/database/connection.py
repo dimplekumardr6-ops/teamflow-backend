@@ -8,7 +8,12 @@ load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 # 1. Create Engine
-engine = create_engine(DATABASE_URL, echo=True)
+SQL_ECHO = os.getenv("SQL_ECHO", "false").lower() == "true"
+
+engine = create_engine(
+    DATABASE_URL,
+    echo=SQL_ECHO
+)
 
 # 2. Create Session Factory
 SessionLocal = sessionmaker(
@@ -18,16 +23,23 @@ SessionLocal = sessionmaker(
 )
 
 # Testing database
-TEST_DATABASE_URL="mysql+pymysql://root:ROOT@localhost:3306/teamflow_test_db"
+TEST_DATABASE_URL=os.getenv("TEST_DATABASE_URL")
 
-test_engine=create_engine(TEST_DATABASE_URL,echo=True)
+test_engine=None
 
-TestSessionLocal=sessionmaker(
-    bind=test_engine,
-    autoflush=False,
-    expire_on_commit=False
-)
+TestSessionLocal=None
 
+if TEST_DATABASE_URL:
+    test_engine = create_engine(
+        TEST_DATABASE_URL,
+        echo=SQL_ECHO
+    )
+
+    TestSessionLocal = sessionmaker(
+        bind=test_engine,
+        autoflush=False,
+        expire_on_commit=False
+    )
 #  Create Base
 class Base(DeclarativeBase):
     pass
