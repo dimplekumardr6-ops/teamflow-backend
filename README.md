@@ -297,7 +297,9 @@ Through TeamFlow, I am gaining practical experience in:
 
 **Dimple Kumar**
 
-Backend Developer | Python | FastAPI | Django | SQL
+Entry-Level Backend Developer. | Python | FastAPI | Django | SQL
+
+**Skills:** Python | Django | FastAPI | REST APIs | SQL | MySQL | SQLAlchemy | Pytest | Git & GitHub
 
 ---
 
